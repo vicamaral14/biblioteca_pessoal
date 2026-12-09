@@ -1,21 +1,26 @@
-<<<<<<< HEAD
-# biblioteca_pessoal
+# Biblioteca Pessoal (Flutter)
 
-A new Flutter project.
+Aplicativo mobile multiplataforma (Android e Flutter Web) desenvolvido em Flutter e Dart para gerenciamento de acervo pessoal de leitura, controle de progresso por páginas, avaliações, anotações e backup em JSON.
 
-## Getting Started
+## Objetivo
 
-This project is a starting point for a Flutter application.
+Permitir que o usuário organize seus livros pessoais de forma prática, acompanhando o status de leitura (*Quero ler*, *Lendo*, *Concluído*), registrando trechos ou anotações vinculadas a páginas específicas e mantendo todos os dados persistidos localmente no dispositivo.
 
-A few resources to get you started if this is your first Flutter project:
+## Arquitetura do Projeto
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-=======
-# biblioteca_pessoal
->>>>>>> 5a60de74c13b50c75bfad04130a97ef2b67fb949
+```text
+lib/
+├── main.dart                         # Ponto de entrada, tema Material 3 e container responsivo mobile
+├── models/
+│   ├── book.dart                     # Modelo Book com null safety e serialização toMap/fromMap
+│   └── reading_note.dart             # Modelo ReadingNote para anotações por página
+├── services/
+│   └── library_storage_service.dart  # Persistência local via shared_preferences (CRUD + JSON)
+├── screens/
+│   ├── library_home_screen.dart      # Listagem, busca, filtros por status/favoritos e ordenação
+│   ├── book_form_screen.dart         # Cadastro e edição de livros com validação de formulário
+│   ├── book_detail_screen.dart       # Detalhes, atualização de progresso, notas e exclusão
+│   └── library_stats_screen.dart     # Recurso adicional: estatísticas e exportação/importação JSON
+└── widgets/
+    ├── book_card_widget.dart         # Card reutilizável com barra de progresso e favorito
+    └── rating_stars_widget.dart      # Componente interativo e de exibição de avaliação (0 a 5)
