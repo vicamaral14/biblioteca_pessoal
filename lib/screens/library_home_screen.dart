@@ -4,6 +4,7 @@ import '../services/library_storage_service.dart';
 import '../widgets/book_card_widget.dart';
 import 'book_detail_screen.dart';
 import 'book_form_screen.dart';
+import 'library_stats_screen.dart';
 
 enum BookSortOption {
   titleAsc('Título (A-Z)'),
@@ -34,7 +35,7 @@ class _LibraryHomeScreenState extends State<LibraryHomeScreen> {
   String? _errorMessage;
 
   String _searchQuery = '';
-  String _selectedStatus = 'Todos'; // 'Todos', 'Quero ler', 'Lendo', 'Concluído', 'Favoritos'
+  String _selectedStatus = 'Todos';
   BookSortOption _sortOption = BookSortOption.titleAsc;
 
   static const List<String> _statusFilters = [
@@ -99,12 +100,12 @@ class _LibraryHomeScreenState extends State<LibraryHomeScreen> {
         builder: (_) => BookFormScreen(storageService: widget.storageService),
       ),
     );
-    if (created == true && mounted) {
-      await _loadBooks();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Livro cadastrado com sucesso.')),
-      );
-    }
+    if (created != true || !mounted) return;
+    await _loadBooks();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Livro cadastrado com sucesso.')),
+    );
   }
 
   Future<void> _openDetails(Book book) async {
@@ -114,6 +115,21 @@ class _LibraryHomeScreenState extends State<LibraryHomeScreen> {
         builder: (_) => BookDetailScreen(
           bookId: book.id,
           storageService: widget.storageService,
+        ),
+      ),
+    );
+    if (changed == true && mounted) {
+      await _loadBooks();
+    }
+  }
+
+  Future<void> _openStats() async {
+    final changed = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => LibraryStatsScreen(
+          storageService: widget.storageService,
+          books: _books,
         ),
       ),
     );
@@ -166,6 +182,11 @@ class _LibraryHomeScreenState extends State<LibraryHomeScreen> {
       appBar: AppBar(
         title: const Text('Biblioteca Pessoal'),
         actions: [
+          IconButton(
+            tooltip: 'Estatísticas e backup JSON',
+            onPressed: _openStats,
+            icon: const Icon(Icons.bar_chart_rounded),
+          ),
           PopupMenuButton<BookSortOption>(
             tooltip: 'Ordenar livros',
             initialValue: _sortOption,

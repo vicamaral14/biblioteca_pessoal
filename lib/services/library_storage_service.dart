@@ -19,8 +19,8 @@ class LibraryStorageService {
     }
 
     return decoded
-        .whereType>()
-        .map(Book.fromMap)
+        .whereType<Map<String, dynamic>>().
+        map(Book.fromMap)
         .toList();
   }
 

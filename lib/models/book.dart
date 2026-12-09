@@ -77,7 +77,7 @@ class Book {
   factory Book.fromMap(Map<String, dynamic> map) {
     final rawNotes = map['notes'] as List<dynamic>? ?? const [];
     return Book(
-      id: map['id'] as String,
+      id: map['id'] as String? ?? '',
       title: map['title'] as String? ?? '',
       author: map['author'] as String? ?? '',
       category: map['category'] as String? ?? 'Geral',
@@ -87,8 +87,8 @@ class Book {
       rating: (map['rating'] as num?)?.toDouble() ?? 0.0,
       favorite: map['favorite'] as bool? ?? false,
       notes: rawNotes
-          .whereType>()
-          .map(ReadingNote.fromMap)
+          .whereType<Map<String, dynamic>>().
+          map(ReadingNote.fromMap)
           .toList(),
     );
   }
