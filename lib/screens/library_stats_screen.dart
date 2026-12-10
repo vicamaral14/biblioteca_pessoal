@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/book.dart';
@@ -23,6 +24,7 @@ class _LibraryStatsScreenState extends State<LibraryStatsScreen> {
   late List<Book> _currentBooks;
   bool _isImporting = false;
   bool _hasChanges = false;
+  int _touchedIndex = -1;
 
   @override
   void initState() {
@@ -48,7 +50,9 @@ class _LibraryStatsScreenState extends State<LibraryStatsScreen> {
     await Clipboard.setData(ClipboardData(text: _jsonController.text));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('JSON do acervo copiado para a área de transferência.')),
+      const SnackBar(
+        content: Text('JSON do acervo copiado para a área de transferência.'),
+      ),
     );
   }
 
@@ -59,12 +63,14 @@ class _LibraryStatsScreenState extends State<LibraryStatsScreen> {
     try {
       final decoded = jsonDecode(_jsonController.text.trim());
       if (decoded is! List) {
-        throw const FormatException('O JSON deve conter uma lista ([]) de livros.');
+        throw const FormatException(
+          'O JSON deve conter uma lista ([]) de livros.',
+        );
       }
 
       final importedBooks = decoded
-          .whereType<Map<String, dynamic>>().
-          map(Book.fromMap)
+          .whereType<Map<String, dynamic>>()
+          .map((item) => Book.fromMap(item))
           .toList();
 
       if (importedBooks.isEmpty && decoded.isNotEmpty) {
@@ -88,7 +94,9 @@ class _LibraryStatsScreenState extends State<LibraryStatsScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${importedBooks.length} livro(s) importado(s) com sucesso.'),
+          content: Text(
+            '${importedBooks.length} livro(s) importado(s) com sucesso.',
+          ),
         ),
       );
     } catch (e) {
@@ -98,6 +106,55 @@ class _LibraryStatsScreenState extends State<LibraryStatsScreen> {
         SnackBar(content: Text('Falha ao importar JSON: $e')),
       );
     }
+  }
+
+  List<PieChartSectionData> _buildSections(
+    int readingCount,
+    int finishedCount,
+    int toReadCount,
+  ) {
+    final entries = [
+      (
+        label: 'Lendo',
+        count: readingCount.toDouble(),
+        color: Colors.blue,
+      ),
+      (
+        label: 'Concluído',
+        count: finishedCount.toDouble(),
+        color: Colors.green,
+      ),
+      (
+        label: 'Quero ler',
+        count: toReadCount.toDouble(),
+        color: Colors.orange,
+      ),
+    ];
+
+    return List.generate(entries.length, (index) {
+      final item = entries[index];
+      final isTouched = index == _touchedIndex;
+      return PieChartSectionData(
+        color: item.color,
+        value: item.count,
+        title: item.count > 0 ? '${item.count.toInt()}' : '',
+        radius: isTouched ? 64 : 54,
+        titleStyle: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.bold,
+          color: Colors.white,
+        ),
+      );
+    });
+  }
+
+  String _touchedSummary(int readingCount, int finishedCount, int toReadCount) {
+    return switch (_touchedIndex) {
+      0 => 'Lendo: $readingCount livro(s)',
+      1 => 'Concluído: $finishedCount livro(s)',
+      2 => 'Quero ler: $toReadCount livro(s)',
+      _ => 'Toque ou passe o mouse em uma fatia para ver o detalhe.',
+    };
   }
 
   @override
@@ -172,6 +229,80 @@ class _LibraryStatsScreenState extends State<LibraryStatsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
+                      'Distribuição por status',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                    const SizedBox(height: 12),
+                    if (totalBooks == 0)
+                      const Text(
+                        'Cadastre livros para visualizar o gráfico de leitura.',
+                      )
+                    else ...[
+                      SizedBox(
+                        height: 190,
+                        child: PieChart(
+                          PieChartData(
+                            sectionsSpace: 2,
+                            centerSpaceRadius: 34,
+                            pieTouchData: PieTouchData(
+                              touchCallback: (event, response) {
+                                if (!event.isInterestedForInteractions ||
+                                    response == null ||
+                                    response.touchedSection == null) {
+                                  if (_touchedIndex != -1) {
+                                    setState(() => _touchedIndex = -1);
+                                  }
+                                  return;
+                                }
+                                final idx =
+                                    response.touchedSection!.touchedSectionIndex;
+                                if (idx != _touchedIndex) {
+                                  setState(() => _touchedIndex = idx);
+                                }
+                              },
+                            ),
+                            sections: _buildSections(
+                              readingCount,
+                              finishedCount,
+                              toReadCount,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      const Wrap(
+                        spacing: 16,
+                        runSpacing: 8,
+                        children: [
+                          _LegendItem(color: Colors.blue, label: 'Lendo'),
+                          _LegendItem(color: Colors.green, label: 'Concluído'),
+                          _LegendItem(color: Colors.orange, label: 'Quero ler'),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        _touchedSummary(
+                          readingCount,
+                          finishedCount,
+                          toReadCount,
+                        ),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
                       'Exportar / Importar acervo (JSON)',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
@@ -217,6 +348,35 @@ class _LibraryStatsScreenState extends State<LibraryStatsScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _LegendItem extends StatelessWidget {
+  final Color color;
+  final String label;
+
+  const _LegendItem({
+    required this.color,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 12,
+          height: 12,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(width: 6),
+        Text(label),
+      ],
     );
   }
 }
