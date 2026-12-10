@@ -93,13 +93,15 @@ Não se aplica. O aplicativo não exige login, conta ou credenciais externas.
 ## 11. Prints das principais telas
 
 * **Tela inicial (listagem, busca e filtros):**
-  ![Tela inicial](docs/imagens/tela-inicial.png)
+  ![Tela inicial](<img width="615" height="927" alt="tela inicial" src="https://github.com/user-attachments/assets/83845240-5be7-4229-9a69-db5f9e25e1d5" />)
 * **Formulário de cadastro/edição:**
-  ![Formulário de livro](docs/imagens/formulario.png)
+  ![Formulário de livro](<img width="587" height="792" alt="cadastrar novo livro" src="https://github.com/user-attachments/assets/4e44a290-8c15-408f-b1b2-25e172bbdac4" />)
 * **Detalhes do livro, progresso e anotações:**
-  ![Detalhes do livro](docs/imagens/detalhes.png)
+  ![Detalhes do livro](<img width="662" height="831" alt="editar livro" src="https://github.com/user-attachments/assets/8df97cbe-7754-400f-9e10-1e3526900748" />
+)
 * **Estatísticas, gráfico interativo e backup JSON:**
-  ![Estatísticas e gráfico](docs/imagens/estatisticas-grafico.png)
+  ![Estatísticas e gráfico](<img width="681" height="887" alt="grafico dos livros" src="https://github.com/user-attachments/assets/da39d4b5-c931-4f68-93af-a82e55e0eb12" />
+)
 
 ## 12. Diagrama de fluxo de telas
 
