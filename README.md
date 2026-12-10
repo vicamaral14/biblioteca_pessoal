@@ -93,7 +93,7 @@ Não se aplica. O aplicativo não exige login, conta ou credenciais externas.
 ## 11. Prints das principais telas
 
 * **Tela inicial (listagem, busca e filtros):**
-  ![Tela inicial](<img width="615" height="927" alt="tela inicial" src="https://github.com/user-attachments/assets/83845240-5be7-4229-9a69-db5f9e25e1d5" />)
+  ![Tela inicial]([<img width="615" height="927" alt="tela inicial" src="https://github.com/user-attachments/assets/83845240-5be7-4229-9a69-db5f9e25e1d5" />](https://drive.google.com/file/d/1FBsjyMpYb2EdGuXpA-VGfqklPugGohi7/view?usp=sharing))
 * **Formulário de cadastro/edição:**
   ![Formulário de livro](<img width="587" height="792" alt="cadastrar novo livro" src="https://github.com/user-attachments/assets/4e44a290-8c15-408f-b1b2-25e172bbdac4" />)
 * **Detalhes do livro, progresso e anotações:**
