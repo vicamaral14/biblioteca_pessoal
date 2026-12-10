@@ -87,10 +87,7 @@ flutter run
 * A classe `LibraryStorageService` (`lib/services/library_storage_service.dart`) lê e grava os livros serializados em JSON por meio do pacote `shared_preferences` (chave `personal_library_books_v1`).
 * Os modelos `Book` (`lib/models/book.dart`) e `ReadingNote` (`lib/models/reading_note.dart`) convertem os dados com `toMap()` e `fromMap()` mantendo null safety e filtragem segura de elementos.
 
-## 10. Credenciais de demonstração
-Não se aplica. O aplicativo não exige login, conta ou credenciais externas.
-
-## 11. Prints das principais telas
+## 10. Prints das principais telas
 
 * **Tela inicial (listagem, busca e filtros):**
 
@@ -109,7 +106,7 @@ Não se aplica. O aplicativo não exige login, conta ou credenciais externas.
 
 ([<img width="681" height="887" alt="grafico dos livros" src="https://github.com/user-attachments/assets/da39d4b5-c931-4f68-93af-a82e55e0eb12" />](https://drive.google.com/file/d/1BjWIvs3FZXbGsvM8fI16tvbP9IEodUeJ/view?usp=sharing))
 
-## 12. Diagrama de fluxo de telas
+## 11. Diagrama de fluxo de telas
 
 ## Diagrama do sistema
 
@@ -120,17 +117,17 @@ Caminhos de navegação principais:
 * `LibraryHomeScreen` -> `BookDetailScreen` (detalhes, atualização de página, anotações, edição via `BookFormScreen` e exclusão).
 * `LibraryHomeScreen` -> `LibraryStatsScreen` (resumo, gráfico interativo `PieChart` e exportar/importar JSON).
 
-## 13. Recurso adicional: finalidade, funcionamento e referências utilizadas
+## 12. Recurso adicional: finalidade, funcionamento e referências utilizadas
 * **Finalidade:** Permitir visualizar de forma rápida e interativa a proporção de livros nos status *Lendo*, *Concluído* e *Quero ler* na tela de estatísticas.
 * **Funcionamento:** Na tela `LibraryStatsScreen`, o widget `PieChart` do pacote `fl_chart` monta as fatias com base na quantidade de livros de cada status. A configuração `PieTouchData` detecta toque ou passagem do mouse sobre as fatias, atualiza `_touchedIndex`, destaca a fatia ativa aumentando seu raio e exibe o resumo correspondente.
 * **Referências utilizadas:**
   * Pacote `fl_chart` no pub.dev: https://pub.dev/packages/fl_chart
   * Documentação oficial do Flutter: https://docs.flutter.dev/
 
-## 14. Limitações conhecidas
+## 13. Limitações conhecidas
 * Os dados ficam salvos localmente no navegador ou dispositivo; limpar os dados do navegador/app ou mudar de aparelho exige usar a exportação e importação em JSON para transferir o acervo.
 * A importação de JSON na tela de estatísticas substitui a lista atual pelos livros válidos contidos no JSON importado.
 * Não há sincronização automática em nuvem nem suporte multiusuário.
 
-## 15. Link do vídeo
-* **Vídeo de demonstração (YouTube — Não listado, até 5 minutos):** `[COLOQUE_AQUI_O_LINK_DO_YOUTUBE_NAO_LISTADO]`
+## 14. Link do vídeo
+* **Vídeo de demonstração:** `[COLOQUE_AQUI_O_LINK_DO_YOUTUBE_NAO_LISTADO]`
