@@ -9,7 +9,7 @@
 * **Objetivo:** Disponibilizar uma aplicação multiplataforma desenvolvida em Flutter com CRUD completo de livros, anotações vinculadas a páginas, busca, filtros e ordenação, estatísticas com gráfico interativo e persistência local confiável.
 
 ## 3. Nomes dos integrantes
-* Victória Battu do Amaral *(adicione o nome do segundo integrante caso o trabalho seja em dupla, ou deixe apenas este nome se for individual)*
+* Victória Battu do Amaral *
 
 ## 4. Funcionalidades implementadas
 * **Cadastro, edição e exclusão de livros (CRUD):** Formulário com validação de campos obrigatórios e numéricos, edição de livros existentes e exclusão com caixa de diálogo de confirmação.
