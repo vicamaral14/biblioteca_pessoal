@@ -111,7 +111,9 @@ Não se aplica. O aplicativo não exige login, conta ou credenciais externas.
 
 ## 12. Diagrama de fluxo de telas
 
-![Fluxo de telas]([docs/fluxo-telas.png](https://drive.google.com/file/d/1KQmfVWA2f_TaddtH9UcjfBmgidECKh0E/view?usp=sharing))
+## Diagrama do sistema
+
+[Visualizar diagrama da Biblioteca Pessoal](https://drive.google.com/file/d/1KQmfVWA2f_TaddtH9UcjfBmgidECKh0E/view?usp=sharing)
 
 Caminhos de navegação principais:
 * `LibraryHomeScreen` -> `BookFormScreen` (cadastro de novo livro).
