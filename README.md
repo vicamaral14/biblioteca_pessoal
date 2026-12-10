@@ -80,7 +80,7 @@ flutter run
 ```
 
 ## 8. Alternativa de acesso a dados escolhida
-* **Alternativa A — Persistência local**, com CRUD completo de livros e registro de anotações salvos localmente e recuperados após recarregar a página ou reiniciar o aplicativo.
+* ** Persistência local**, com CRUD completo de livros e registro de anotações salvos localmente e recuperados após recarregar a página ou reiniciar o aplicativo.
 
 ## 9. Informações sobre a persistência ou API utilizada
 * A aplicação não utiliza API REST externa; todo o armazenamento ocorre localmente no dispositivo ou navegador.
